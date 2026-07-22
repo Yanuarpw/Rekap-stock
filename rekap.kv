@@ -1,0 +1,220 @@
+#:kivy 2.2.0
+
+<MenuScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        padding: dp(20)
+        spacing: dp(12)
+
+        Label:
+            text: "[b]Rekap Stok[/b]"
+            markup: True
+            font_size: "24sp"
+            size_hint_y: None
+            height: dp(50)
+
+        Button:
+            text: "Input Barcode Manual"
+            on_release: app.root.current = "input"
+        Button:
+            text: "Lihat Rekap"
+            on_release: app.root.current = "rekap"
+        Button:
+            text: "Database Barang"
+            on_release: app.root.current = "db"
+        Button:
+            text: "Log Transaksi"
+            on_release: app.root.current = "log"
+        Button:
+            text: "Backup Data"
+            on_release: app.root.current = "backup"
+
+
+<InputScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        padding: dp(20)
+        spacing: dp(12)
+
+        Button:
+            text: "< Kembali"
+            size_hint_y: None
+            height: dp(40)
+            on_release: app.root.current = "menu"
+
+        Label:
+            text: "Input Barcode Manual"
+            font_size: "20sp"
+            size_hint_y: None
+            height: dp(40)
+
+        TextInput:
+            id: bc_input
+            hint_text: "Barcode"
+            multiline: False
+            size_hint_y: None
+            height: dp(48)
+
+        TextInput:
+            id: qty_input
+            hint_text: "Qty (default 1)"
+            multiline: False
+            input_filter: "int"
+            size_hint_y: None
+            height: dp(48)
+
+        Button:
+            text: "Tambah ke Rekap"
+            size_hint_y: None
+            height: dp(50)
+            on_release: root.submit()
+
+        Widget:
+
+
+<RekapScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        padding: dp(15)
+        spacing: dp(8)
+
+        Button:
+            text: "< Kembali"
+            size_hint_y: None
+            height: dp(40)
+            on_release: app.root.current = "menu"
+
+        Label:
+            text: "Rekap Barang Masuk"
+            font_size: "20sp"
+            size_hint_y: None
+            height: dp(36)
+
+        ScrollView:
+            BoxLayout:
+                id: rekap_list
+                orientation: "vertical"
+                size_hint_y: None
+                height: self.minimum_height
+                spacing: dp(4)
+
+        Label:
+            id: total_label
+            size_hint_y: None
+            height: dp(30)
+            bold: True
+
+        BoxLayout:
+            size_hint_y: None
+            height: dp(48)
+            spacing: dp(6)
+            Button:
+                text: "Export CSV"
+                on_release: root.export_csv()
+            Button:
+                text: "Export PNG"
+                on_release: root.export_png()
+            Button:
+                text: "Reset"
+                on_release: root.reset_rekap()
+
+
+<DbScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        padding: dp(15)
+        spacing: dp(8)
+
+        Button:
+            text: "< Kembali"
+            size_hint_y: None
+            height: dp(40)
+            on_release: app.root.current = "menu"
+
+        Label:
+            text: "Database Barang"
+            font_size: "20sp"
+            size_hint_y: None
+            height: dp(36)
+
+        BoxLayout:
+            size_hint_y: None
+            height: dp(44)
+            spacing: dp(6)
+            TextInput:
+                id: search_input
+                hint_text: "Cari nama / barcode"
+                multiline: False
+            Button:
+                text: "Cari"
+                size_hint_x: None
+                width: dp(70)
+                on_release: root.search()
+
+        ScrollView:
+            BoxLayout:
+                id: db_list
+                orientation: "vertical"
+                size_hint_y: None
+                height: self.minimum_height
+                spacing: dp(4)
+
+
+<LogScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        padding: dp(15)
+        spacing: dp(8)
+
+        Button:
+            text: "< Kembali"
+            size_hint_y: None
+            height: dp(40)
+            on_release: app.root.current = "menu"
+
+        Label:
+            text: "Log Transaksi"
+            font_size: "20sp"
+            size_hint_y: None
+            height: dp(36)
+
+        ScrollView:
+            BoxLayout:
+                id: log_list
+                orientation: "vertical"
+                size_hint_y: None
+                height: self.minimum_height
+                spacing: dp(4)
+
+
+<BackupScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        padding: dp(15)
+        spacing: dp(8)
+
+        Button:
+            text: "< Kembali"
+            size_hint_y: None
+            height: dp(40)
+            on_release: app.root.current = "menu"
+
+        Label:
+            text: "Backup Data"
+            font_size: "20sp"
+            size_hint_y: None
+            height: dp(36)
+
+        Button:
+            text: "Backup Sekarang"
+            size_hint_y: None
+            height: dp(48)
+            on_release: root.do_backup()
+
+        ScrollView:
+            BoxLayout:
+                id: backup_list
+                orientation: "vertical"
+                size_hint_y: None
+                height: self.minimum_height
+                spacing: dp(4)
